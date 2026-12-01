@@ -20,11 +20,14 @@
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   }
   var themeLabel = $("#theme-label");
+  var themeBtn = $("#theme-toggle");
   function syncThemeLabel() {
-    if (themeLabel) themeLabel.textContent = currentTheme() === "dark" ? "Dark" : "Light";
+    var dark = currentTheme() === "dark";
+    if (themeLabel) themeLabel.textContent = dark ? "Light" : "Dark";
+    if (themeBtn) themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   }
   syncThemeLabel();
-  var themeBtn = $("#theme-toggle");
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeLabel);
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
