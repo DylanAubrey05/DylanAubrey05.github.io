@@ -390,11 +390,34 @@
 
               <a class="int-card reveal" href="#athletics" aria-haspopup="dialog">
                 <div class="int-top mono"><span>I/03</span><span>Court + track</span></div>
-                <div class="int-visual" aria-hidden="true">
-                  <div class="lanes"><i style="--d: 0"></i><i style="--d: 2"></i><i style="--d: 1"></i><i style="--d: 3"></i></div>
+                <div class="int-visual wide" aria-hidden="true">
+                  <svg class="court-track" viewBox="0 0 240 110" role="presentation">
+                    <!-- Volleyball arcing over the net -->
+                    <line class="ct-ground" x1="2" y1="100" x2="108" y2="100" />
+                    <line class="ct-post" x1="55" y1="44" x2="55" y2="100" />
+                    <rect class="ct-net" x="49" y="44" width="12" height="24" />
+                    <line class="ct-mesh" x1="49" y1="52" x2="61" y2="52" />
+                    <line class="ct-mesh" x1="49" y1="60" x2="61" y2="60" />
+                    <line class="ct-mesh" x1="55" y1="44" x2="55" y2="68" />
+                    <g class="ct-ball">
+                      <circle r="7.5" />
+                      <path d="M-7.5 0 Q0 -3 7.5 0 M-3 -6.8 Q2 0 -3 6.8 M3 -6.8 Q-2 0 3 6.8" />
+                      <animateMotion dur="2.6s" repeatCount="indefinite" path="M12,91 Q55,-14 98,91" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" />
+                    </g>
+                    <!-- Track oval with two relay runners -->
+                    <rect class="ct-lane" x="128" y="28" width="108" height="66" rx="33" />
+                    <rect class="ct-lane" x="142" y="42" width="80" height="38" rx="19" />
+                    <text class="ct-label" x="182" y="65" text-anchor="middle">4×200</text>
+                    <circle class="ct-runner" r="4.5">
+                      <animateMotion dur="3.4s" repeatCount="indefinite" path="M168,35 H196 A26,26 0 0 1 196,87 H168 A26,26 0 0 1 168,35 Z" />
+                    </circle>
+                    <circle class="ct-runner ghost" r="4.5">
+                      <animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite" path="M168,35 H196 A26,26 0 0 1 196,87 H168 A26,26 0 0 1 168,35 Z" />
+                    </circle>
+                  </svg>
                 </div>
                 <h3 class="display">Volleyball &amp; Track</h3>
-                <p>Beach intramural champion, an 11.04 100m, and UCLA Club Track &amp; Field.</p>
+                <p>Beach volleyball, sprinting and relays, and UCLA Club Track &amp; Field.</p>
                 <span class="open mono">Open</span>
               </a>
 
@@ -553,12 +576,13 @@
       <div class="panel-scroll">
         <h2 class="display" id="ath-title">Volleyball &amp; Track</h2>
         <p class="lead">Volleyball is my favorite way to stay active and competitive, and I'm a member of UCLA Club Track &amp; Field.</p>
-        <h3>Highlights</h3>
+        <h3>Track</h3>
         <div class="stat-band highlights">
-          <div><span class="big">Champion</span><span>2025 beach intramural volleyball</span></div>
           <div><span class="big">11.04<small>s</small></span><span>100m personal record</span></div>
-          <div><span class="big">State</span><span>Competed at the North Carolina state championship, winter 2022</span></div>
+          <div><span class="big">4×200m</span><span>Relay at the North Carolina indoor track state meet, winter 2022</span></div>
         </div>
+        <h3>Volleyball</h3>
+        <p>Won the 2025 UCLA intramural beach volleyball championship.</p>
       </div>
     </dialog>
 

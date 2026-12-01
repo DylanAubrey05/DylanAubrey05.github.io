@@ -131,6 +131,13 @@
     }
   }
 
+  // SVG (SMIL) animations ignore CSS, so pause them for reduced-motion users.
+  if (reduceMotion) {
+    $$("svg").forEach(function (svg) {
+      if (svg.pauseAnimations) svg.pauseAnimations();
+    });
+  }
+
   // ---------- Active section in nav ----------
   var links = $$('.nav a[href^="#"]');
   var sections = links.map(function (a) {
