@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beijing PM2.5 Forecasting — Dylan Aubrey</title>
+    <meta
+      name="description"
+      content="Case study: does adding weather variables improve daily PM2.5 forecasts in Beijing? AR(2) vs. ARIMAX, by Dylan Aubrey."
+    />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("da-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Primary">
+        <a class="brand" href="../index.html">Dylan<span>.</span></a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+          <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="case">
+      <header class="case-hero">
+        <div class="container narrow">
+          <a class="back-link" href="../index.html#projects">← All projects</a>
+          <p class="eyebrow">Case study · Time series analysis · May 2026</p>
+          <h1>The Effect of Meteorological Variables on PM2.5 Forecasting in Beijing</h1>
+          <p class="lede">
+            Does knowing the weather help predict air pollution? A comparison of a pure autoregressive baseline
+            against an ARIMAX model with temperature, dew point, pressure, and wind speed.
+          </p>
+          <dl class="case-facts">
+            <div><dt>Role</dt><dd>Time Series Analyst</dd></div>
+            <div><dt>Tools</dt><dd>R · astsa · dplyr · ggplot2 · corrplot</dd></div>
+            <div><dt>Data</dt><dd>UCI Beijing PM2.5, 2010–2014</dd></div>
+            <div><dt>Result</dt><dd>38% avg. lower RMSE</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="../assets/docs/beijing-pm25-report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container narrow prose">
+        <section>
+          <h2>Why it matters</h2>
+          <p>
+            PM2.5, particulate matter 2.5 micrometers or smaller, is the most harmful form of particle pollution:
+            it can penetrate deep into the lungs and even enter the bloodstream, and it is linked to aggravated asthma,
+            reduced lung function, and premature death in people with heart or lung disease. Reliable short-term
+            forecasts give residents and policymakers time to respond before pollution spikes.
+          </p>
+          <p>
+            Weather plays a large role in whether pollutants build up or disperse. The question for this project was
+            simple: <strong>do weather variables improve daily PM2.5 forecasts compared with a model that only uses
+            past PM2.5 values?</strong>
+          </p>
+        </section>
+
+        <div class="stat-band">
+          <div><span class="big">43,824</span><span>hourly observations</span></div>
+          <div><span class="big">~1,800</span><span>days after aggregation</span></div>
+          <div><span class="big">4</span><span>weather regressors</span></div>
+          <div><span class="big">−38%</span><span>average forecast RMSE</span></div>
+        </div>
+
+        <section>
+          <h2>Data &amp; preparation</h2>
+          <p>
+            The data come from the Beijing PM2.5 dataset in the UCI Machine Learning Repository: hourly pollution
+            readings from 2010 to 2014 alongside dew point, temperature, pressure, wind speed, and cumulative hours of
+            rain and snow. I removed the 2,067 hours with missing PM2.5 readings, then aggregated to
+            <strong>daily</strong> resolution: averages for pollution, temperature, dew point, pressure, and wind;
+            daily sums for rain and snow hours.
+          </p>
+          <p>
+            Daily PM2.5 was highly variable with extreme spikes, so I modeled
+            <code>Y<sub>t</sub> = log(PM2.5<sub>t</sub>)</code>. The log series was far more stable in mean and
+            variance, and no further differencing was needed.
+          </p>
+        </section>
+
+        <section>
+          <h2>Exploratory findings</h2>
+          <ul>
+            <li>
+              <strong>Strong seasonality:</strong> average PM2.5 is highest from October through February and lowest
+              in the summer months, which points to seasonal weather as a driver.
+            </li>
+            <li>
+              <strong>Weather correlations:</strong> a correlation heat map showed PM2.5 is related to temperature,
+              dew point, and wind speed (pressure's direct correlation was near zero), which motivated including those
+              variables as regressors.
+            </li>
+            <li>
+              <strong>Short memory:</strong> the ACF and PACF of log PM2.5 cut off sharply after lag 1, with a smaller
+              but significant (negative) second PACF lag, suggesting a low-order AR/MA model.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Choosing a baseline</h2>
+          <p>
+            I compared five low-order candidates. AR(1) and MA(1) left clear structure in their residuals. The other
+            three passed Ljung–Box checks and looked like white noise, so the decision came down to information
+            criteria. <strong>AR(2)</strong> had the lowest AIC and BIC.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption>Model comparison on log PM2.5 (lower is better)</caption>
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">AIC</th><th scope="col">BIC</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AR(1)</td><td>2.1576</td><td>2.1669</td></tr>
+                <tr class="best"><td>AR(2) ✓</td><td>2.1296</td><td>2.1418</td></tr>
+                <tr><td>MA(1)</td><td>2.1464</td><td>2.1556</td></tr>
+                <tr><td>MA(2)</td><td>2.1296</td><td>2.1419</td></tr>
+                <tr><td>ARMA(1,1)</td><td>2.1299</td><td>2.1422</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The fitted baseline, with mean μ = 4.3026, was
+            <code>(Y<sub>t</sub> − μ) = 0.5681(Y<sub>t−1</sub> − μ) − 0.1699(Y<sub>t−2</sub> − μ) + ε<sub>t</sub></code>.
+          </p>
+        </section>
+
+        <section>
+          <h2>Adding the weather: ARIMAX</h2>
+          <p>
+            Keeping the same AR(2) structure, I added standardized temperature, dew point, pressure, and wind speed
+            as exogenous regressors. Using future weather inside a forecast is realistic because 7-day weather
+            forecasts are widely available and fairly accurate. Standardizing made the coefficients comparable:
+          </p>
+          <div class="coef-grid">
+            <div class="coef neg"><span class="name">Temperature</span><span class="val">−1.224</span></div>
+            <div class="coef pos"><span class="name">Dew point</span><span class="val">+1.100</span></div>
+            <div class="coef neg"><span class="name">Pressure</span><span class="val">−0.421</span></div>
+            <div class="coef neg"><span class="name">Wind speed</span><span class="val">−0.126</span></div>
+          </div>
+          <p>
+            Humid days (high dew point) go with higher pollution; warmer days, higher pressure, and stronger
+            winds go with lower pollution. The wind result fits the intuition that wind disperses pollutants.
+          </p>
+        </section>
+
+        <section>
+          <h2>Results</h2>
+          <p>
+            Each model forecast three separate one-week windows, matching the horizon over which weather forecasts
+            are reliable, and I compared them using root mean squared error on the log scale.
+          </p>
+          <figure class="mini-chart wide" aria-labelledby="rmse-caption-2">
+            <figcaption id="rmse-caption-2">One-week-ahead RMSE (log PM2.5) — lower is better</figcaption>
+            <div class="bars" role="img" aria-label="RMSE by test week. Week 1: AR(2) 1.062, ARIMAX 0.770. Week 2: AR(2) 0.763, ARIMAX 0.338. Week 3: AR(2) 0.298, ARIMAX 0.209.">
+              <div class="bar-group">
+                <span class="bar-label">Week 1 · −27%</span>
+                <div class="bar-track"><span class="bar base" style="--v: 1.062"></span><b>1.062</b></div>
+                <div class="bar-track"><span class="bar model" style="--v: 0.770"></span><b>0.770</b></div>
+              </div>
+              <div class="bar-group">
+                <span class="bar-label">Week 2 · −56%</span>
+                <div class="bar-track"><span class="bar base" style="--v: 0.763"></span><b>0.763</b></div>
+                <div class="bar-track"><span class="bar model" style="--v: 0.338"></span><b>0.338</b></div>
+              </div>
+              <div class="bar-group">
+                <span class="bar-label">Week 3 · −30%</span>
+                <div class="bar-track"><span class="bar base" style="--v: 0.298"></span><b>0.298</b></div>
+                <div class="bar-track"><span class="bar model" style="--v: 0.209"></span><b>0.209</b></div>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="swatch base"></i>AR(2) baseline</span>
+              <span><i class="swatch model"></i>ARIMAX + weather</span>
+            </div>
+          </figure>
+          <p>
+            ARIMAX beat the baseline in every test week. Visually, the AR(2) forecast flattens toward the mean
+            within a day or two, while ARIMAX keeps tracking the ups and downs of pollution through the week
+            because the weather inputs carry real information about what comes next.
+          </p>
+        </section>
+
+        <section>
+          <h2>Limitations &amp; next steps</h2>
+          <ul>
+            <li>
+              ARIMAX residuals still showed autocorrelation, so some structure is left unexplained. A seasonal model
+              with a 365-day period wasn't feasible with <code>sarima()</code>, which caps the seasonal period and ran
+              into numerical errors.
+            </li>
+            <li>
+              Only three test weeks were used; a rolling-origin evaluation over many windows would give a more
+              robust comparison.
+            </li>
+            <li>
+              Other drivers, like wind direction, precipitation intensity, traffic, and industrial activity, could
+              improve accuracy further, and ablations could show which weather variable contributes most.
+            </li>
+          </ul>
+        </section>
+
+        <section class="report-embed">
+          <h2>Full report</h2>
+          <object data="../assets/docs/beijing-pm25-report.pdf" type="application/pdf" aria-label="Embedded PDF of the full Beijing PM2.5 report">
+            <p>
+              Your browser can't display the PDF inline.
+              <a href="../assets/docs/beijing-pm25-report.pdf">Download the full report</a> instead.
+            </p>
+          </object>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year">2026</span> Dylan Aubrey</span>
+        <a href="../index.html">← Back to home</a>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>
