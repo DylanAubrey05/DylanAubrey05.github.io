@@ -519,3 +519,114 @@ p {
   background: var(--accent-soft);
   color: var(--text);
 }
+
+/* ---------- Experience timeline ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 32px;
+  padding-bottom: 44px;
+  position: relative;
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job-body {
+  position: relative;
+  padding-left: 32px;
+  border-left: 2px solid var(--border);
+}
+
+.job:last-child .job-body {
+  border-left-color: transparent;
+}
+
+.job-body::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+}
+
+.job-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  padding-top: 2px;
+}
+
+.job-dates {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.job-place {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.job h3 {
+  font-size: 1.35rem;
+}
+
+.job .at {
+  color: var(--accent);
+}
+
+.job-points {
+  margin: 0 0 16px;
+  padding-left: 18px;
+}
+
+.job-points li {
+  margin-bottom: 8px;
+}
+
+.job-points li::marker {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .job {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-bottom: 36px;
+  }
+
+  .job-meta {
+    flex-direction: row;
+    gap: 10px;
+    text-align: left;
+    padding-left: 32px;
+  }
+
+  .job-body {
+    border-left: none;
+    padding-left: 32px;
+  }
+
+  .job-body::before {
+    top: -22px;
+    left: 0;
+  }
+
+  .job:last-child .job-body {
+    border-left: none;
+  }
+}
