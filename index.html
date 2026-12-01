@@ -447,7 +447,99 @@
       </div>
     </footer>
 
-    <!-- INTEREST PANELS -->
+    <!-- ================= Interest panels ================= -->
+    <dialog class="panel" id="music" aria-labelledby="music-title">
+      <div class="panel-bar mono"><span>I/01 — Music</span><button class="chip-btn" type="button" data-close>Close ✕</button></div>
+      <div class="panel-scroll">
+        <h2 class="display" id="music-title">Music</h2>
+        <p class="lead">
+          I play guitar and I'm especially drawn to jazz fusion. I also design sounds and produce my own tracks, which
+          I share on SoundCloud.
+        </p>
+        <h3>Listen</h3>
+        <div class="embed" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/anamnetic-735804648&amp;color=%23ff4f1a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=false" data-title="SoundCloud player with Dylan's tracks">
+          <div class="embed-placeholder mono">The player loads when this panel opens.</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-solid" href="https://soundcloud.com/anamnetic-735804648" target="_blank" rel="noopener">Open on SoundCloud ↗</a>
+        </div>
+        <h3>What I work on</h3>
+        <ul>
+          <li>Guitar</li>
+          <li>Jazz fusion</li>
+          <li>Sound design</li>
+          <li>Music production</li>
+        </ul>
+      </div>
+    </dialog>
+
+    <dialog class="panel" id="photography" aria-labelledby="photo-title">
+      <div class="panel-bar mono"><span>I/02 — Travel &amp; Photography</span><button class="chip-btn" type="button" data-close>Close ✕</button></div>
+      <div class="panel-scroll">
+        <h2 class="display" id="photo-title">Travel &amp; Photography</h2>
+        <p class="lead">I bring a camera wherever I travel. A few frames, shot on a Fujifilm X-T3. Select any image to enlarge it.</p>
+        <h3>Contact sheet</h3>
+        <div class="gallery">
+          <button class="shot" type="button" data-full="assets/img/travel/westminster.jpg" data-caption="Westminster, London · July 2025">
+            <img src="assets/img/travel/westminster-sm.jpg" alt="Dylan standing by the Thames with the Houses of Parliament and Big Ben behind him" loading="lazy" width="800" height="533" />
+            <span class="mono">01 — Westminster, London · Jul 2025</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/img/travel/museum-torso.jpg" data-caption="Museum study, London · July 2025">
+            <img src="assets/img/travel/museum-torso-sm.jpg" alt="A weathered classical marble torso on a stone plinth in a museum gallery" loading="lazy" width="533" height="800" />
+            <span class="mono">02 — Museum study, London · Jul 2025</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/img/travel/churchill-arms.jpg" data-caption="The Churchill Arms, Kensington · July 2025">
+            <img src="assets/img/travel/churchill-arms-sm.jpg" alt="The Churchill Arms pub covered in red and pink flowers and Union Jack flags under a blue sky" loading="lazy" width="800" height="533" />
+            <span class="mono">03 — The Churchill Arms, Kensington · Jul 2025</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/img/travel/london-church.jpg" data-caption="Gothic revival church, London · July 2025">
+            <img src="assets/img/travel/london-church-sm.jpg" alt="A Gothic revival stone church framed by green trees and an iron fence" loading="lazy" width="800" height="533" />
+            <span class="mono">04 — Gothic revival church, London · Jul 2025</span>
+          </button>
+          <button class="shot" type="button" data-full="assets/img/travel/garden-pond.jpg" data-caption="Garden pond · July 2023">
+            <img src="assets/img/travel/garden-pond-sm.jpg" alt="A still green pond with a small rocky island of pine trees, framed by mossy tree trunks" loading="lazy" width="800" height="533" />
+            <span class="mono">05 — Garden pond · Jul 2023</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="panel" id="athletics" aria-labelledby="ath-title">
+      <div class="panel-bar mono"><span>I/03 — Volleyball &amp; Track</span><button class="chip-btn" type="button" data-close>Close ✕</button></div>
+      <div class="panel-scroll">
+        <h2 class="display" id="ath-title">Volleyball &amp; Track</h2>
+        <p class="lead">Volleyball is my favorite way to stay active and competitive, and I'm a member of UCLA Club Track &amp; Field.</p>
+        <h3>Where to find me</h3>
+        <ul>
+          <li>On a volleyball court</li>
+          <li>With UCLA Club Track &amp; Field</li>
+        </ul>
+      </div>
+    </dialog>
+
+    <dialog class="panel" id="games" aria-labelledby="games-title">
+      <div class="panel-bar mono"><span>I/04 — Games, Anime &amp; Manga</span><button class="chip-btn" type="button" data-close>Close ✕</button></div>
+      <div class="panel-scroll">
+        <h2 class="display" id="games-title">Games, Anime &amp; Manga</h2>
+        <p class="lead">Video games, anime and manga are where I go for great stories and worlds to get lost in.</p>
+        <h3>On the shelf</h3>
+        <ul>
+          <li>Video games</li>
+          <li>Anime</li>
+          <li>Manga</li>
+        </ul>
+      </div>
+    </dialog>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <div class="lb-bar mono"><span id="lb-count">01 / 05</span><button class="chip-btn" type="button" data-close>Close ✕</button></div>
+      <div class="lb-stage"><img id="lb-img" src="" alt="" /></div>
+      <div class="lb-foot mono">
+        <button class="chip-btn" type="button" id="lb-prev" aria-label="Previous photo">← Prev</button>
+        <span id="lb-caption" aria-live="polite"></span>
+        <button class="chip-btn" type="button" id="lb-next" aria-label="Next photo">Next →</button>
+      </div>
+    </dialog>
 
     <script src="assets/js/main.js" defer></script>
   </body>

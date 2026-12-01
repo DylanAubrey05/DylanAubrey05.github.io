@@ -171,5 +171,128 @@
   var year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // PANELS
+  // ---------- Interest panels (hash-linkable dialogs) ----------
+  var panels = $$("dialog.panel");
+  var panelIds = panels.map(function (d) {
+    return d.id;
+  });
+  var lastTrigger = null;
+
+  function loadEmbeds(dialog) {
+    $$("[data-embed]", dialog).forEach(function (box) {
+      if (box.dataset.loaded) return;
+      var iframe = document.createElement("iframe");
+      iframe.src = box.dataset.embed;
+      iframe.title = box.dataset.title || "Embedded content";
+      iframe.loading = "lazy";
+      iframe.allow = "autoplay";
+      box.innerHTML = "";
+      box.appendChild(iframe);
+      box.dataset.loaded = "1";
+    });
+  }
+
+  function openPanel(id) {
+    var dialog = document.getElementById(id);
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    panels.forEach(function (d) {
+      if (d !== dialog && d.open) d.close();
+    });
+    if (!dialog.open) {
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    }
+    loadEmbeds(dialog);
+  }
+
+  function clearHash() {
+    if (panelIds.indexOf(location.hash.slice(1)) !== -1) {
+      history.replaceState(null, "", location.pathname + location.search + "#interests");
+    }
+  }
+
+  panels.forEach(function (dialog) {
+    dialog.addEventListener("close", function () {
+      document.body.style.overflow = "";
+      clearHash();
+      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    });
+    // Click on the dimmed backdrop closes the panel.
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+
+  $$("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btn.closest("dialog").close();
+    });
+  });
+
+  $$('.int-card[href^="#"]').forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      var id = card.getAttribute("href").slice(1);
+      if (panelIds.indexOf(id) === -1 || typeof HTMLDialogElement === "undefined") return;
+      e.preventDefault();
+      lastTrigger = card;
+      history.pushState(null, "", "#" + id);
+      openPanel(id);
+    });
+  });
+
+  function syncFromHash() {
+    var id = location.hash.slice(1);
+    if (panelIds.indexOf(id) !== -1) {
+      lastTrigger = document.querySelector('.int-card[href="#' + id + '"]');
+      openPanel(id);
+    } else {
+      panels.forEach(function (d) {
+        if (d.open) d.close();
+      });
+    }
+  }
+  window.addEventListener("popstate", syncFromHash);
+  syncFromHash();
+
+  // ---------- Photo lightbox ----------
+  var lightbox = $("#lightbox");
+  var shots = $$(".shot");
+  if (lightbox && shots.length) {
+    var lbImg = $("#lb-img"), lbCap = $("#lb-caption"), lbCount = $("#lb-count");
+    var index = 0;
+    var pad = function (n) {
+      return (n < 10 ? "0" : "") + n;
+    };
+    var show = function (i) {
+      index = (i + shots.length) % shots.length;
+      var shot = shots[index];
+      lbImg.src = shot.dataset.full;
+      lbImg.alt = shot.querySelector("img").alt;
+      lbCap.textContent = shot.dataset.caption || "";
+      lbCount.textContent = pad(index + 1) + " / " + pad(shots.length);
+    };
+    shots.forEach(function (shot, i) {
+      shot.addEventListener("click", function () {
+        show(i);
+        lightbox.showModal();
+      });
+    });
+    $("#lb-prev").addEventListener("click", function () {
+      show(index - 1);
+    });
+    $("#lb-next").addEventListener("click", function () {
+      show(index + 1);
+    });
+    lightbox.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+    lightbox.addEventListener("close", function () {
+      if (shots[index]) shots[index].focus({ preventScroll: true });
+    });
+    // Escape inside the lightbox should only close the lightbox, not the panel underneath.
+    lightbox.addEventListener("cancel", function (e) {
+      e.stopPropagation();
+    });
+  }
 })();
