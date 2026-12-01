@@ -802,3 +802,125 @@ p {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Skills ---------- */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 960px) {
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Interests ---------- */
+
+.section-intro {
+  color: var(--muted);
+  margin: -16px 0 32px;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.interest {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.interest-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.interest-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.interest h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.interest p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+@media (max-width: 960px) {
+  .interest-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Contact & footer ---------- */
+
+.contact-inner {
+  text-align: center;
+  max-width: 680px;
+}
+
+.contact h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.contact .lede {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.contact .hero-actions {
+  justify-content: center;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
