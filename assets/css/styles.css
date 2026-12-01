@@ -1904,3 +1904,66 @@ tr.best td:first-child {
 .contact-kicker {
   color: var(--accent);
 }
+
+/* ---------- Case study layout ---------- */
+
+.case-hero .hero-rail {
+  margin-bottom: 26px;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 32px;
+  padding-bottom: 72px;
+}
+
+.case-toc {
+  grid-column: 1 / span 3;
+}
+
+.case-toc-inner {
+  position: sticky;
+  top: 84px;
+}
+
+.case-toc ol {
+  list-style: none;
+  counter-reset: toc;
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hair);
+}
+
+.case-toc li {
+  counter-increment: toc;
+  border-bottom: 1px solid var(--hair);
+}
+
+.case-toc a {
+  display: block;
+  padding: 7px 0;
+  text-decoration: none;
+}
+
+.case-toc a::before {
+  content: counter(toc, decimal-leading-zero) "  ";
+  color: var(--accent);
+}
+
+.prose {
+  grid-column: 4 / span 8;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .case-toc {
+    display: none;
+  }
+
+  .prose {
+    grid-column: 1 / -1;
+  }
+}

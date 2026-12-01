@@ -12,62 +12,79 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("da-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link mono" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="container nav" aria-label="Primary">
-        <a class="brand" href="../index.html">Dylan<span>.</span></a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="../index.html#experience">Experience</a></li>
-          <li><a href="../index.html#projects">Projects</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
-          <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="logo" href="../index.html" aria-label="Dylan Aubrey, home"><span class="dot" aria-hidden="true"></span>D. Aubrey</a>
+        <nav aria-label="Primary">
+          <ul class="nav" id="nav">
+            <li><a href="../index.html#about"><span>01</span>About</a></li>
+            <li><a href="../index.html#work"><span>02</span>Work</a></li>
+            <li><a href="../index.html#projects"><span>03</span>Projects</a></li>
+            <li><a href="../index.html#interests"><span>05</span>Interests</a></li>
+            <li><a href="../index.html#contact"><span>06</span>Contact</a></li>
+          </ul>
+        </nav>
+        <div class="mast-right">
+          <span class="clock mono" id="clock" aria-label="Local time in Los Angeles">LA --:--</span>
+          <button class="chip-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="swatch" aria-hidden="true"></span><span id="theme-label">Theme</span></button>
+          <button class="chip-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
         </div>
-      </nav>
+      </div>
     </header>
 
-    <main id="main" class="case">
+    <main id="main">
       <header class="case-hero">
-        <div class="container narrow">
-          <a class="back-link" href="../index.html#projects">← All projects</a>
-          <p class="eyebrow">Case study · Time series analysis · May 2026</p>
-          <h1>The Effect of Meteorological Variables on PM2.5 Forecasting in Beijing</h1>
+        <div class="wrap">
+          <a class="back-link mono" href="../index.html#projects">← Back to projects</a>
+          <div class="hero-rail mono">
+            <span>Case study P/01</span>
+            <span>Time series analysis</span>
+            <span>May 2026</span>
+          </div>
+          <h1 class="display">The Effect of Weather on PM2.5 Forecasting in Beijing</h1>
           <p class="lede">
-            Does knowing the weather help predict air pollution? A comparison of a pure autoregressive baseline
-            against an ARIMAX model with temperature, dew point, pressure, and wind speed.
+            Does knowing the weather help predict air pollution? A pure autoregressive baseline compared against an
+            ARIMAX model with temperature, dew point, pressure, and wind speed.
           </p>
           <dl class="case-facts">
-            <div><dt>Role</dt><dd>Time Series Analyst</dd></div>
-            <div><dt>Tools</dt><dd>R · astsa · dplyr · ggplot2 · corrplot</dd></div>
-            <div><dt>Data</dt><dd>UCI Beijing PM2.5, 2010–2014</dd></div>
-            <div><dt>Result</dt><dd>38% avg. lower RMSE</dd></div>
+            <div><dt class="mono">Role</dt><dd>Time Series Analyst</dd></div>
+            <div><dt class="mono">Tools</dt><dd>R, astsa, dplyr, ggplot2, corrplot</dd></div>
+            <div><dt class="mono">Data</dt><dd>UCI Beijing PM2.5, 2010–2014</dd></div>
+            <div><dt class="mono">Result</dt><dd>38% lower average RMSE</dd></div>
           </dl>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="../assets/docs/beijing-pm25-report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+          <div class="links">
+            <a class="btn btn-solid" href="../assets/docs/beijing-pm25-report.pdf" target="_blank" rel="noopener">Full report (PDF) ↗</a>
           </div>
         </div>
       </header>
 
-      <div class="container narrow prose">
-        <section>
+      <div class="wrap case-grid">
+        <aside class="case-toc">
+          <nav class="case-toc-inner mono" aria-label="On this page">
+            <span class="muted">Contents</span>
+            <ol>
+              <li><a href="#why">Why it matters</a></li>
+              <li><a href="#data">Data &amp; preparation</a></li>
+              <li><a href="#eda">Exploration</a></li>
+              <li><a href="#baseline">Baseline</a></li>
+              <li><a href="#arimax">ARIMAX</a></li>
+              <li><a href="#results">Results</a></li>
+              <li><a href="#limits">Limitations</a></li>
+              <li><a href="#report">Full report</a></li>
+            </ol>
+          </nav>
+        </aside>
+      <div class="prose">
+        <section id="why">
           <h2>Why it matters</h2>
           <p>
             PM2.5, particulate matter 2.5 micrometers or smaller, is the most harmful form of particle pollution:
@@ -89,7 +106,7 @@
           <div><span class="big">−38%</span><span>average forecast RMSE</span></div>
         </div>
 
-        <section>
+        <section id="data">
           <h2>Data &amp; preparation</h2>
           <p>
             The data come from the Beijing PM2.5 dataset in the UCI Machine Learning Repository: hourly pollution
@@ -105,7 +122,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="eda">
           <h2>Exploratory findings</h2>
           <ul>
             <li>
@@ -124,7 +141,7 @@
           </ul>
         </section>
 
-        <section>
+        <section id="baseline">
           <h2>Choosing a baseline</h2>
           <p>
             I compared five low-order candidates. AR(1) and MA(1) left clear structure in their residuals. The other
@@ -152,7 +169,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="arimax">
           <h2>Adding the weather: ARIMAX</h2>
           <p>
             Keeping the same AR(2) structure, I added standardized temperature, dew point, pressure, and wind speed
@@ -171,34 +188,34 @@
           </p>
         </section>
 
-        <section>
+        <section id="results">
           <h2>Results</h2>
           <p>
             Each model forecast three separate one-week windows, matching the horizon over which weather forecasts
             are reliable, and I compared them using root mean squared error on the log scale.
           </p>
-          <figure class="mini-chart wide reveal" aria-labelledby="rmse-caption-2">
-            <figcaption id="rmse-caption-2">One-week-ahead RMSE (log PM2.5) — lower is better</figcaption>
+          <figure class="plot-card reveal" aria-labelledby="rmse-caption-2">
+            <figcaption class="plot-title mono" id="rmse-caption-2">Fig. 01 — One-week-ahead RMSE, log PM2.5 (lower is better)</figcaption>
             <div class="bars" role="img" aria-label="RMSE by test week. Week 1: AR(2) 1.062, ARIMAX 0.770. Week 2: AR(2) 0.763, ARIMAX 0.338. Week 3: AR(2) 0.298, ARIMAX 0.209.">
               <div class="bar-group">
-                <span class="bar-label">Week 1 · −27%</span>
+                <span class="bar-label">Week 1<br />−27%</span>
                 <div class="bar-track"><span class="bar base" style="--v: 1.062"></span><b>1.062</b></div>
                 <div class="bar-track"><span class="bar model" style="--v: 0.770"></span><b>0.770</b></div>
               </div>
               <div class="bar-group">
-                <span class="bar-label">Week 2 · −56%</span>
+                <span class="bar-label">Week 2<br />−56%</span>
                 <div class="bar-track"><span class="bar base" style="--v: 0.763"></span><b>0.763</b></div>
                 <div class="bar-track"><span class="bar model" style="--v: 0.338"></span><b>0.338</b></div>
               </div>
               <div class="bar-group">
-                <span class="bar-label">Week 3 · −30%</span>
+                <span class="bar-label">Week 3<br />−30%</span>
                 <div class="bar-track"><span class="bar base" style="--v: 0.298"></span><b>0.298</b></div>
                 <div class="bar-track"><span class="bar model" style="--v: 0.209"></span><b>0.209</b></div>
               </div>
             </div>
-            <div class="legend">
-              <span><i class="swatch base"></i>AR(2) baseline</span>
-              <span><i class="swatch model"></i>ARIMAX + weather</span>
+            <div class="legend mono">
+              <span><i class="swatch-key base"></i>AR(2) baseline</span>
+              <span><i class="swatch-key model"></i>ARIMAX + weather</span>
             </div>
           </figure>
           <p>
@@ -208,7 +225,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="limits">
           <h2>Limitations &amp; next steps</h2>
           <ul>
             <li>
@@ -227,7 +244,7 @@
           </ul>
         </section>
 
-        <section class="report-embed">
+        <section class="report-embed" id="report">
           <h2>Full report</h2>
           <object data="../assets/docs/beijing-pm25-report.pdf" type="application/pdf" aria-label="Embedded PDF of the full Beijing PM2.5 report">
             <p>
@@ -237,11 +254,13 @@
           </object>
         </section>
       </div>
+      </div>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="wrap foot-inner mono">
         <span>© <span id="year">2026</span> Dylan Aubrey</span>
+        <span>Set in Archivo, Newsreader &amp; IBM Plex Mono</span>
         <a href="../index.html">← Back to home</a>
       </div>
     </footer>
