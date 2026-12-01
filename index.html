@@ -6,484 +6,448 @@
     <title>Dylan Aubrey — Statistics &amp; Data Science</title>
     <meta
       name="description"
-      content="Dylan Aubrey is a Statistics and Data Science student at UCLA building forecasting models, NLP pipelines, and data tools."
+      content="Dylan Aubrey studies Statistics and Data Science at UCLA and builds forecasting models, NLP pipelines, and data tools."
     />
     <meta property="og:title" content="Dylan Aubrey — Statistics & Data Science" />
-    <meta
-      property="og:description"
-      content="Projects, experience, and interests of Dylan Aubrey, Statistics & Data Science at UCLA."
-    />
+    <meta property="og:description" content="Projects, experience, music, and photography from Dylan Aubrey (UCLA '27)." />
     <meta property="og:image" content="assets/img/headshot.jpg" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("da-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link mono" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="container nav" aria-label="Primary">
-        <a class="brand" href="#top">Dylan<span>.</span></a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#interests">Interests</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
-          <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a class="logo" href="#top" aria-label="Dylan Aubrey, home"><span class="dot" aria-hidden="true"></span>D. Aubrey</a>
+        <nav aria-label="Primary">
+          <ul class="nav" id="nav">
+            <li><a href="#about"><span>01</span>About</a></li>
+            <li><a href="#work"><span>02</span>Work</a></li>
+            <li><a href="#projects"><span>03</span>Projects</a></li>
+            <li><a href="#skills"><span>04</span>Skills</a></li>
+            <li><a href="#interests"><span>05</span>Interests</a></li>
+            <li><a href="#contact"><span>06</span>Contact</a></li>
+          </ul>
+        </nav>
+        <div class="mast-right">
+          <span class="clock mono" id="clock" aria-label="Local time in Los Angeles">LA --:--</span>
+          <button class="chip-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="swatch" aria-hidden="true"></span><span id="theme-label">Theme</span></button>
+          <button class="chip-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
         </div>
-      </nav>
+      </div>
     </header>
 
     <main id="main">
-      <!-- Hero -->
+      <!-- ================= Hero ================= -->
       <section class="hero" id="top">
-        <div class="container hero-grid">
-          <div>
-            <p class="eyebrow">Statistics &amp; Data Science · UCLA</p>
-            <h1>Hi, I'm Dylan Aubrey.</h1>
-            <p class="lede">
-              I turn messy data into forecasts, pipelines, and dashboards that help people make better decisions.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">View my work</a>
-              <a class="btn" href="https://www.linkedin.com/in/dlaubrey" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-                LinkedIn
-              </a>
-              <a class="btn" href="https://github.com/DylanAubrey05" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-                GitHub
-              </a>
-            </div>
-            <ul class="quick-facts">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-                B.S. Statistics &amp; Data Science, 2027
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                Previously at IBM &amp; Volvo Group
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                Los Angeles, CA
-              </li>
-            </ul>
+        <div class="wrap">
+          <div class="hero-rail mono">
+            <span>Portfolio / 2026</span>
+            <span>Statistics &amp; Data Science</span>
+            <span>UCLA, Class of 2027</span>
+            <span>Los Angeles, CA</span>
           </div>
-          <div class="portrait">
-            <img src="assets/img/headshot.jpg" alt="Portrait of Dylan Aubrey" width="720" height="720" />
+
+          <h1 class="hero-name display">
+            <span class="row">
+              <span>Dylan</span>
+              <figure class="hero-portrait">
+                <img src="assets/img/headshot.jpg" alt="Portrait of Dylan Aubrey" width="720" height="720" />
+                <figcaption>Fig. 00 — The author</figcaption>
+              </figure>
+            </span>
+            <span class="row"><span>Aubrey<span class="accent">.</span></span></span>
+          </h1>
+
+          <div class="signal-meta mono" aria-hidden="true">
+            <span>Fig. 01 — Live AR(2) <span class="math">y<sub>t</sub> = 0.568y<sub>t−1</sub> − 0.170y<sub>t−2</sub> + ε<sub>t</sub></span></span>
+            <span class="signal-readout" id="signal-readout">log PM2.5 ≈ 4.30</span>
+          </div>
+          <div class="signal" id="signal" aria-hidden="true">
+            <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+              <line class="mean" x1="0" y1="60" x2="1000" y2="60" />
+              <polyline class="trace" id="signal-trace" points="" />
+            </svg>
+            <span class="signal-head" id="signal-head"></span>
+          </div>
+
+          <div class="hero-foot">
+            <p class="hero-statement">
+              I turn messy data into <em>forecasts</em>, <em>pipelines</em> and <em>dashboards</em> that help people
+              make better decisions.
+            </p>
+            <dl class="hero-facts">
+              <div><dt class="mono">Studying</dt><dd>B.S. Statistics &amp; Data Science, UCLA</dd></div>
+              <div><dt class="mono">Most recently</dt><dd>Software Developer Intern, IBM</dd></div>
+              <div><dt class="mono">Before that</dt><dd>Data Analytics &amp; BI Intern, Volvo Group</dd></div>
+              <div><dt class="mono">Off the clock</dt><dd>Guitar, photography, volleyball</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- About -->
-      <section class="section alt" id="about">
-        <div class="container">
-          <div class="section-head">
-            <span class="num">01</span>
-            <h2>About</h2>
-          </div>
-          <div class="about-grid">
+      <!-- ================= About ================= -->
+      <section class="sec" id="about">
+        <div class="wrap sec-grid">
+          <header class="sec-label">
+            <div class="sec-label-inner">
+              <span class="mono">§ 01</span>
+              <h2 class="display">About</h2>
+            </div>
+          </header>
+          <div class="sec-body about-grid">
             <div>
-              <p>
-                I'm a Statistics and Data Science student at UCLA with a minor in Data Science Engineering. I like
-                problems where good statistical thinking and solid engineering meet: forecasting noisy time series,
-                pulling structure out of thousands of unlabeled support tickets, or building the dashboard that
-                finally lets a team stop asking for ad-hoc reports.
+              <p class="about-lead reveal">
+                I'm a Statistics and Data Science student at UCLA, minoring in Data Science Engineering. I like the
+                problems where careful statistical thinking meets solid engineering.
               </p>
-              <p>
+              <p class="reveal">
+                That has meant forecasting noisy time series, pulling structure out of tens of thousands of unlabeled
+                support tickets, and building the dashboard that finally lets a team stop asking for ad-hoc reports.
+              </p>
+              <p class="reveal">
                 Most recently I was a Software Developer Intern at IBM, where I built an automated ticket-intelligence
                 pipeline with BERTopic and LLM-based analysis and studied how AI tooling affects engineering
-                productivity. Before that, I automated pricing and workforce reporting as a Data Analytics &amp; BI
-                Intern at Volvo Group.
+                productivity. Before that I automated pricing and workforce reporting at Volvo Group.
               </p>
-              <p>
-                Outside of data, you'll usually find me playing guitar, producing music, or on a volleyball court.
-              </p>
+              <p class="reveal">Away from the keyboard, I play guitar, make music, take photos, and play volleyball.</p>
             </div>
-            <aside class="card edu-card">
-              <h3>University of California, Los Angeles</h3>
-              <p class="degree">B.S. Statistics &amp; Data Science · Minor in Data Science Engineering</p>
-              <div class="stat-row">
-                <div class="stat">
-                  <div class="value">3.80</div>
-                  <div class="label">GPA / 4.00</div>
-                </div>
-                <div class="stat">
-                  <div class="value">2027</div>
-                  <div class="label">Expected grad.</div>
-                </div>
+
+            <aside class="sheet reveal" aria-label="Education summary">
+              <div class="sheet-head mono"><span>Data sheet</span><span>UCLA</span></div>
+              <div class="sheet-big">
+                <div><strong>3.80</strong><span class="mono muted">GPA / 4.00</span></div>
+                <div><strong>’27</strong><span class="mono muted">Expected June</span></div>
               </div>
-              <h4>Relevant coursework</h4>
-              <ul class="tags">
-                <li>Machine Learning</li>
-                <li>Mathematical Statistics</li>
-                <li>Time Series Analysis</li>
-                <li>Optimization Methods</li>
-                <li>Linear Algebra</li>
-                <li>Data Structures &amp; Algorithms</li>
-                <li>Data Mining</li>
-                <li>Experimental Design</li>
-              </ul>
-              <h4>Involvement</h4>
-              <ul class="tags">
-                <li>NSDC @ UCLA</li>
-                <li>UCLA Statistics Club</li>
-                <li>UCLA Club Track &amp; Field</li>
-              </ul>
+              <dl>
+                <div class="sheet-row"><dt class="mono">Degree</dt><dd>B.S. Statistics &amp; Data Science</dd></div>
+                <div class="sheet-row"><dt class="mono">Minor</dt><dd>Data Science Engineering</dd></div>
+                <div class="sheet-row">
+                  <dt class="mono">Courses</dt>
+                  <dd>Machine Learning, Mathematical Statistics, Time Series Analysis, Optimization Methods, Linear Algebra, Data Structures &amp; Algorithms, Data Mining, Experimental Design</dd>
+                </div>
+                <div class="sheet-row"><dt class="mono">Clubs</dt><dd>NSDC @ UCLA, UCLA Statistics Club, UCLA Club Track &amp; Field</dd></div>
+              </dl>
             </aside>
           </div>
         </div>
       </section>
 
-      <!-- Experience -->
-      <section class="section" id="experience">
-        <div class="container">
-          <div class="section-head">
-            <span class="num">02</span>
-            <h2>Experience</h2>
-          </div>
-          <ol class="timeline">
-            <li class="job reveal">
-              <div class="job-meta">
-                <span class="job-dates">Jun – Sep 2026</span>
-                <span class="job-place">Durham, NC</span>
-              </div>
-              <div class="job-body">
-                <h3>Software Developer Intern <span class="at">@ IBM</span></h3>
-                <ul class="job-points">
+      <!-- ================= Work ================= -->
+      <section class="sec" id="work">
+        <div class="wrap sec-grid">
+          <header class="sec-label">
+            <div class="sec-label-inner">
+              <span class="mono">§ 02</span>
+              <h2 class="display">Work</h2>
+              <p>Internships in software, data engineering and business intelligence.</p>
+            </div>
+          </header>
+          <div class="sec-body">
+            <article class="entry reveal">
+              <div class="entry-when mono">06.2026 — 09.2026<br />Durham, NC</div>
+              <div>
+                <h3 class="entry-org display">IBM</h3>
+                <p class="entry-role">Software Developer Intern</p>
+                <ul>
                   <li>
-                    Engineered a <strong>4-stage automated ticket-intelligence pipeline</strong> in Python (BERTopic
-                    clustering, LLM semantic analysis, correlation analysis) running daily via cron, eliminating manual
-                    triage of <strong>30,000+</strong> support issues.
+                    Engineered a 4-stage automated ticket-intelligence pipeline in Python (BERTopic clustering, LLM
+                    semantic analysis, correlation analysis) that runs daily via cron, eliminating manual triage of
+                    30,000+ support issues.
                   </li>
                   <li>
                     Assessed AI tooling's effect on engineering productivity by benchmarking Git metrics against the
-                    DORA and SPACE frameworks and running a <strong>100+ engineer</strong> sentiment survey.
+                    DORA and SPACE frameworks and running a sentiment survey of 100+ engineers.
                   </li>
                   <li>
                     Built an interactive issue-review dashboard (vanilla HTML/JS on GitHub Pages) that auto-refreshes
                     from updated JSON, giving product and support teams a zero-setup live view of ticket trends.
                   </li>
                 </ul>
-                <ul class="tags">
-                  <li>Python</li>
-                  <li>BERTopic</li>
-                  <li>LLMs</li>
-                  <li>NLP</li>
-                  <li>JavaScript</li>
-                  <li>GitHub Pages</li>
-                </ul>
+                <p class="stack mono">Python / BERTopic / LLMs / NLP / JavaScript / cron</p>
               </div>
-            </li>
-            <li class="job reveal">
-              <div class="job-meta">
-                <span class="job-dates">Jun – Aug 2025</span>
-                <span class="job-place">Greensboro, NC</span>
-              </div>
-              <div class="job-body">
-                <h3>Data Analytics &amp; BI Intern <span class="at">@ Volvo Group</span></h3>
-                <ul class="job-points">
-                  <li>
-                    Cut manual pricing-data processing time by <strong>70%</strong> by automating collection and
-                    consolidation with Excel VBA and Power Automate, enabling faster dealer-offer comparisons across
-                    regions.
-                  </li>
-                  <li>
-                    Consolidated <strong>200+ datasets</strong> into an interactive Power BI dashboard tracking office
-                    attendance by department and period, replacing ad-hoc reporting requests.
-                  </li>
-                  <li>
-                    Increased leadership reporting efficiency by <strong>30%</strong> by automating attendance reporting
-                    for supervisors and executives across global offices.
-                  </li>
-                </ul>
-                <ul class="tags">
-                  <li>Power BI</li>
-                  <li>Excel VBA</li>
-                  <li>Power Automate</li>
-                  <li>Data Modeling</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Projects -->
-      <section class="section alt" id="projects">
-        <div class="container">
-          <div class="section-head">
-            <span class="num">03</span>
-            <h2>Projects</h2>
-          </div>
-
-          <article class="card featured reveal">
-            <div class="featured-text">
-              <p class="eyebrow">Featured · Time series · May 2026</p>
-              <h3>Forecasting Beijing's PM2.5 with Weather Data</h3>
-              <p>
-                Does knowing tomorrow's weather help predict tomorrow's air pollution? I aggregated
-                <strong>43,824 hourly observations</strong> from Beijing (2010–2014) into a daily series, fit an AR(2)
-                baseline, and compared it against an ARIMAX model with temperature, dew point, pressure, and wind
-                speed as exogenous regressors.
-              </p>
-              <p>
-                Adding weather data cut one-week-ahead forecast error by an average of <strong>38%</strong> across
-                three test weeks.
-              </p>
-              <ul class="tags">
-                <li>R</li>
-                <li>ARIMA / ARIMAX</li>
-                <li>astsa</li>
-                <li>dplyr</li>
-                <li>ggplot2</li>
-              </ul>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="projects/beijing-pm25.html">Read the case study</a>
-                <a class="btn" href="assets/docs/beijing-pm25-report.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
-              </div>
-            </div>
-            <figure class="mini-chart" aria-labelledby="rmse-caption">
-              <figcaption id="rmse-caption">One-week-ahead RMSE (log PM2.5) — lower is better</figcaption>
-              <div class="bars" role="img" aria-label="RMSE by test week. Week 1: AR(2) 1.06, ARIMAX 0.77. Week 2: AR(2) 0.76, ARIMAX 0.34. Week 3: AR(2) 0.30, ARIMAX 0.21.">
-                <div class="bar-group">
-                  <span class="bar-label">Week 1</span>
-                  <div class="bar-track"><span class="bar base" style="--v: 1.062"></span><b>1.06</b></div>
-                  <div class="bar-track"><span class="bar model" style="--v: 0.770"></span><b>0.77</b></div>
-                </div>
-                <div class="bar-group">
-                  <span class="bar-label">Week 2</span>
-                  <div class="bar-track"><span class="bar base" style="--v: 0.763"></span><b>0.76</b></div>
-                  <div class="bar-track"><span class="bar model" style="--v: 0.338"></span><b>0.34</b></div>
-                </div>
-                <div class="bar-group">
-                  <span class="bar-label">Week 3</span>
-                  <div class="bar-track"><span class="bar base" style="--v: 0.298"></span><b>0.30</b></div>
-                  <div class="bar-track"><span class="bar model" style="--v: 0.209"></span><b>0.21</b></div>
-                </div>
-              </div>
-              <div class="legend">
-                <span><i class="swatch base"></i>AR(2) baseline</span>
-                <span><i class="swatch model"></i>ARIMAX + weather</span>
-              </div>
-            </figure>
-          </article>
-
-          <div class="project-grid">
-            <article class="card project reveal">
-              <p class="eyebrow">Competition · Apr 2025</p>
-              <h3>ASA DataFest @ UCLA — Finalist</h3>
-              <p>
-                Led a team of 5 analyzing 150K+ U.S. commercial real-estate leases alongside unemployment data from
-                200+ metro areas. We built a <strong>rent resilience index</strong> measuring how markets respond to
-                unemployment shocks, and identified the three most and least resilient metros for investors.
-              </p>
-              <p class="highlight">Top 15 of 80+ teams; presented to professional data scientists.</p>
-              <ul class="tags">
-                <li>Economic data</li>
-                <li>Index design</li>
-                <li>Team lead</li>
-                <li>Presentation</li>
-              </ul>
+              <div class="entry-metric"><strong>30K+</strong><span class="mono muted">Support issues triaged automatically</span></div>
             </article>
 
-            <article class="card project reveal">
-              <p class="eyebrow">Full-stack · Oct 2024 – Apr 2025</p>
-              <h3>Booked</h3>
-              <p>
-                A book-tracking and review app built with a cross-functional team: users track their reading,
-                connect with friends, rate titles, and leave reviews. I improved the recommendation system with a
-                <strong>sentence-transformer</strong> model using embeddings and semantic similarity.
-              </p>
-              <p class="highlight">+25% recommendation accuracy · +15% beta user engagement.</p>
-              <ul class="tags">
-                <li>Python</li>
-                <li>JavaScript</li>
-                <li>MongoDB</li>
-                <li>NLP</li>
-                <li>Embeddings</li>
-              </ul>
-            </article>
-
-            <article class="card project reveal">
-              <p class="eyebrow">Analytics · Feb 2025</p>
-              <h3>Dating App Insights</h3>
-              <p>
-                Cleaned and validated 4,000+ profiles across 40 variables, then identified behavioral traits shared
-                by high-performing profiles to build a data-driven engagement strategy. Presented findings to a
-                nontechnical audience of 30+ through five interactive Tableau visualizations.
-              </p>
-              <p class="highlight">Modeled a 50% lift in profile views and 30% lift in likes.</p>
-              <ul class="tags">
-                <li>pandas</li>
-                <li>Tableau</li>
-                <li>EDA</li>
-                <li>Storytelling</li>
-              </ul>
+            <article class="entry reveal">
+              <div class="entry-when mono">06.2025 — 08.2025<br />Greensboro, NC</div>
+              <div>
+                <h3 class="entry-org display">Volvo Group</h3>
+                <p class="entry-role">Data Analytics &amp; BI Intern</p>
+                <ul>
+                  <li>
+                    Cut manual pricing-data processing time by 70% by automating collection and consolidation with
+                    Excel VBA and Power Automate, enabling faster dealer-offer comparisons across regions.
+                  </li>
+                  <li>
+                    Consolidated 200+ datasets into an interactive Power BI dashboard tracking office attendance by
+                    department and period, replacing ad-hoc reporting requests.
+                  </li>
+                  <li>
+                    Increased leadership reporting efficiency by 30% by automating attendance reporting for
+                    supervisors and executives across global offices.
+                  </li>
+                </ul>
+                <p class="stack mono">Power BI / Excel VBA / Power Automate / Data modeling</p>
+              </div>
+              <div class="entry-metric"><strong>−70%</strong><span class="mono muted">Pricing-data processing time</span></div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Skills -->
-      <section class="section" id="skills">
-        <div class="container">
-          <div class="section-head">
-            <span class="num">04</span>
-            <h2>Skills</h2>
+      <!-- ================= Projects ================= -->
+      <section class="sec" id="projects">
+        <div class="wrap sec-grid">
+          <header class="sec-label">
+            <div class="sec-label-inner">
+              <span class="mono">§ 03</span>
+              <h2 class="display">Projects</h2>
+              <p>Forecasting, competitions, and things I've built with teams.</p>
+            </div>
+          </header>
+          <div class="sec-body">
+            <article class="feature reveal">
+              <div class="feature-head mono">
+                <span>P/01 — Time series — May 2026</span>
+                <span class="tag">Featured</span>
+              </div>
+              <div class="feature-body">
+                <div class="feature-text">
+                  <h3 class="display">Forecasting Beijing's PM2.5 with weather data</h3>
+                  <p>
+                    Does knowing tomorrow's weather help predict tomorrow's air pollution? I aggregated 43,824 hourly
+                    observations from Beijing (2010–2014) into a daily series, fit an AR(2) baseline, and compared it
+                    against an ARIMAX model with temperature, dew point, pressure, and wind speed as exogenous
+                    regressors.
+                  </p>
+                  <p>Adding weather cut one-week-ahead forecast error by an average of <strong>38%</strong>.</p>
+                  <p class="stack mono">R / ARIMA / ARIMAX / astsa / dplyr / ggplot2</p>
+                  <div class="links">
+                    <a class="btn btn-solid" href="projects/beijing-pm25.html">Read the case study →</a>
+                    <a class="btn" href="assets/docs/beijing-pm25-report.pdf" target="_blank" rel="noopener">Report PDF ↗</a>
+                  </div>
+                </div>
+                <figure class="feature-plot" aria-labelledby="rmse-caption">
+                  <figcaption class="plot-title mono" id="rmse-caption">Fig. 02 — One-week-ahead RMSE, log PM2.5 (lower is better)</figcaption>
+                  <div class="bars" role="img" aria-label="RMSE by test week. Week 1: AR(2) 1.06, ARIMAX 0.77. Week 2: AR(2) 0.76, ARIMAX 0.34. Week 3: AR(2) 0.30, ARIMAX 0.21.">
+                    <div class="bar-group">
+                      <span class="bar-label">Week 1<br />−27%</span>
+                      <div class="bar-track"><span class="bar base" style="--v: 1.062"></span><b>1.06</b></div>
+                      <div class="bar-track"><span class="bar model" style="--v: 0.770"></span><b>0.77</b></div>
+                    </div>
+                    <div class="bar-group">
+                      <span class="bar-label">Week 2<br />−56%</span>
+                      <div class="bar-track"><span class="bar base" style="--v: 0.763"></span><b>0.76</b></div>
+                      <div class="bar-track"><span class="bar model" style="--v: 0.338"></span><b>0.34</b></div>
+                    </div>
+                    <div class="bar-group">
+                      <span class="bar-label">Week 3<br />−30%</span>
+                      <div class="bar-track"><span class="bar base" style="--v: 0.298"></span><b>0.30</b></div>
+                      <div class="bar-track"><span class="bar model" style="--v: 0.209"></span><b>0.21</b></div>
+                    </div>
+                  </div>
+                  <div class="legend mono">
+                    <span><i class="swatch-key base"></i>AR(2) baseline</span>
+                    <span><i class="swatch-key model"></i>ARIMAX + weather</span>
+                  </div>
+                </figure>
+              </div>
+            </article>
+
+            <article class="proj reveal">
+              <div class="proj-num mono">P/02</div>
+              <div class="proj-metric"><strong>Top 15</strong><span class="mono muted">of 80+ teams</span></div>
+              <div>
+                <h3 class="display">ASA DataFest @ UCLA</h3>
+                <p class="proj-role">Team lead, finalist · April 2025</p>
+                <p>
+                  Led a team of 5 analyzing 150K+ U.S. commercial real-estate leases alongside unemployment data from
+                  200+ metro areas. We built a rent resilience index measuring how markets respond to unemployment
+                  shocks and other economic stressors, identified the three most and least resilient metros for
+                  investors, and presented to professional data scientists and industry leaders.
+                </p>
+                <p class="stack mono">Economic data / Index design / Team lead / Presentation</p>
+              </div>
+            </article>
+
+            <article class="proj reveal">
+              <div class="proj-num mono">P/03</div>
+              <div class="proj-metric"><strong>+25%</strong><span class="mono muted">Recommendation accuracy</span></div>
+              <div>
+                <h3 class="display">Booked</h3>
+                <p class="proj-role">Full-stack developer · Oct 2024 – Apr 2025</p>
+                <p>
+                  A book-tracking and review app built with a cross-functional team: users track their reading,
+                  connect with friends, rate titles, and leave reviews. I improved recommendations with a
+                  sentence-transformer model using embeddings and semantic similarity, and rebuilt the UI around
+                  simpler navigation, raising beta engagement by 15%.
+                </p>
+                <p class="stack mono">Python / JavaScript / MongoDB / NLP / Embeddings</p>
+              </div>
+            </article>
+
+            <article class="proj reveal">
+              <div class="proj-num mono">P/04</div>
+              <div class="proj-metric"><strong>+50%</strong><span class="mono muted">Modeled lift in profile views</span></div>
+              <div>
+                <h3 class="display">Dating App Insights</h3>
+                <p class="proj-role">Data analyst · February 2025</p>
+                <p>
+                  Cleaned and validated 4,000+ profiles across 40 variables, then identified the behavioral traits
+                  shared by high-performing profiles to build a data-driven engagement strategy (a modeled 50% lift in
+                  views and 30% in likes). Presented to a nontechnical audience of 30+ through five interactive
+                  Tableau visualizations.
+                </p>
+                <p class="stack mono">pandas / Tableau / EDA / Storytelling</p>
+              </div>
+            </article>
           </div>
-          <div class="skills-grid">
-            <div class="card skill-card reveal">
-              <h3>Programming</h3>
-              <ul class="tags">
-                <li>Python</li>
-                <li>R</li>
-                <li>SQL</li>
-                <li>C++</li>
-                <li>JavaScript</li>
-                <li>Git</li>
-                <li>Docker</li>
-              </ul>
+        </div>
+      </section>
+
+      <!-- ================= Skills ================= -->
+      <section class="sec" id="skills">
+        <div class="wrap sec-grid">
+          <header class="sec-label">
+            <div class="sec-label-inner">
+              <span class="mono">§ 04</span>
+              <h2 class="display">Skills</h2>
             </div>
-            <div class="card skill-card reveal">
-              <h3>Libraries</h3>
-              <ul class="tags">
-                <li>pandas</li>
-                <li>NumPy</li>
-                <li>scikit-learn</li>
-                <li>PyTorch</li>
-                <li>matplotlib</li>
-                <li>tidyverse</li>
-                <li>dplyr</li>
-                <li>ggplot2</li>
-              </ul>
+          </header>
+          <div class="sec-body">
+            <dl class="spec reveal">
+              <div class="spec-row">
+                <dt>Languages</dt>
+                <dd><span>Python</span><span>R</span><span>SQL</span><span>C++</span><span>JavaScript</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Libraries</dt>
+                <dd><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>PyTorch</span><span>matplotlib</span><span>tidyverse</span><span>dplyr</span><span>ggplot2</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Modeling</dt>
+                <dd><span>Supervised &amp; unsupervised learning</span><span>Deep learning</span><span>NLP</span><span>Time series</span><span>Feature engineering</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Visualization</dt>
+                <dd><span>Power BI</span><span>Tableau</span><span>Excel / VBA</span><span>Power Automate</span></dd>
+              </div>
+              <div class="spec-row">
+                <dt>Tools</dt>
+                <dd><span>Git</span><span>Docker</span><span>GitHub Pages</span><span>cron</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Interests ================= -->
+      <section class="sec" id="interests">
+        <div class="wrap sec-grid">
+          <header class="sec-label">
+            <div class="sec-label-inner">
+              <span class="mono">§ 05</span>
+              <h2 class="display">Interests</h2>
+              <p>The other half of the notebook. Open a card to see more.</p>
             </div>
-            <div class="card skill-card reveal">
-              <h3>Machine Learning</h3>
-              <ul class="tags">
-                <li>Supervised learning</li>
-                <li>Unsupervised learning</li>
-                <li>Deep learning</li>
-                <li>NLP</li>
-                <li>Feature engineering</li>
-                <li>Time series</li>
-              </ul>
-            </div>
-            <div class="card skill-card reveal">
-              <h3>Visualization &amp; BI</h3>
-              <ul class="tags">
-                <li>Power BI</li>
-                <li>Tableau</li>
-                <li>Excel / VBA</li>
-                <li>Power Automate</li>
-              </ul>
+          </header>
+          <div class="sec-body">
+            <div class="int-grid">
+              <a class="int-card reveal" href="#music" aria-haspopup="dialog">
+                <div class="int-top mono"><span>I/01</span><span>Listen</span></div>
+                <div class="int-visual" aria-hidden="true">
+                  <div class="eq">
+                    <i style="--h: 70; --d: 0"></i><i style="--h: 95; --d: 3"></i><i style="--h: 55; --d: 1"></i><i style="--h: 85; --d: 5"></i><i style="--h: 40; --d: 2"></i><i style="--h: 75; --d: 6"></i><i style="--h: 60; --d: 4"></i><i style="--h: 90; --d: 7"></i><i style="--h: 50; --d: 1"></i><i style="--h: 65; --d: 3"></i>
+                  </div>
+                </div>
+                <h3 class="display">Music</h3>
+                <p>Guitar, jazz fusion, sound design and production.</p>
+                <span class="open mono">Open</span>
+              </a>
+
+              <a class="int-card reveal" href="#photography" aria-haspopup="dialog">
+                <div class="int-top mono"><span>I/02</span><span>5 frames</span></div>
+                <div class="int-visual" aria-hidden="true">
+                  <div class="stack-photos">
+                    <img src="assets/img/travel/garden-pond-sm.jpg" alt="" loading="lazy" />
+                    <img src="assets/img/travel/churchill-arms-sm.jpg" alt="" loading="lazy" />
+                    <img src="assets/img/travel/london-church-sm.jpg" alt="" loading="lazy" />
+                  </div>
+                </div>
+                <h3 class="display">Travel &amp; Photography</h3>
+                <p>Notes from the road, shot on a Fujifilm X-T3.</p>
+                <span class="open mono">Open</span>
+              </a>
+
+              <a class="int-card reveal" href="#athletics" aria-haspopup="dialog">
+                <div class="int-top mono"><span>I/03</span><span>Court + track</span></div>
+                <div class="int-visual" aria-hidden="true">
+                  <div class="lanes"><i style="--d: 0"></i><i style="--d: 2"></i><i style="--d: 1"></i><i style="--d: 3"></i></div>
+                </div>
+                <h3 class="display">Volleyball &amp; Track</h3>
+                <p>Staying competitive on the court and with UCLA Club Track &amp; Field.</p>
+                <span class="open mono">Open</span>
+              </a>
+
+              <a class="int-card reveal" href="#games" aria-haspopup="dialog">
+                <div class="int-top mono"><span>I/04</span><span>Press start</span></div>
+                <div class="int-visual" aria-hidden="true">
+                  <div class="pixels">
+                    <i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i>
+                    <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+                    <i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                    <i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i>
+                    <i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i>
+                  </div>
+                </div>
+                <h3 class="display">Games, Anime &amp; Manga</h3>
+                <p>Stories and worlds I keep coming back to.</p>
+                <span class="open mono">Open</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Interests -->
-      <section class="section alt" id="interests">
-        <div class="container">
-          <div class="section-head">
-            <span class="num">05</span>
-            <h2>Interests</h2>
-          </div>
-          <p class="section-intro">When I'm not wrangling data, I'm usually doing one of these.</p>
-          <div class="interest-grid">
-            <div class="interest reveal">
-              <span class="interest-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20 4-6.5 6.5"/><path d="m18 2 4 4"/><path d="M11.5 9.5a3.5 3.5 0 0 0-4.6.4c-.7.7-.8 1.6-1.5 2.3-.7.7-2 .5-2.9 1.4a3.5 3.5 0 0 0 5 5c.9-.9.7-2.2 1.4-2.9.7-.7 1.6-.8 2.3-1.5a3.5 3.5 0 0 0 .3-4.7z"/><circle cx="9" cy="15" r="1"/></svg>
-              </span>
-              <h3>Guitar &amp; Jazz Fusion</h3>
-              <p>Playing guitar and digging into the harmony and improvisation of jazz fusion.</p>
+      <!-- ================= Contact ================= -->
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <span class="mono contact-kicker">§ 06 — Contact</span>
+          <h2 class="contact-big display">Let's talk <span class="accent">data.</span></h2>
+          <div class="contact-row">
+            <div>
+              <p class="mono muted">Open to internships and new-grad roles in data science, statistics and ML.</p>
+              <a class="mail" href="mailto:dlaubrey.1@gmail.com">dlaubrey.1@gmail.com ↗</a>
             </div>
-            <div class="interest reveal">
-              <span class="interest-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 7v10M22 12h-2"/></svg>
-              </span>
-              <h3>Sound Design &amp; Production</h3>
-              <p>Designing sounds and producing my own music.</p>
+            <div class="contact-links">
+              <a class="btn" href="https://www.linkedin.com/in/dlaubrey" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn" href="https://github.com/DylanAubrey05" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn" href="https://soundcloud.com/anamnetic-735804648" target="_blank" rel="noopener">SoundCloud ↗</a>
             </div>
-            <div class="interest reveal">
-              <span class="interest-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 0 4 10 15 15 0 0 1-4 10"/><path d="M2.5 9a15 15 0 0 1 13.5 3"/><path d="M5 19a15 15 0 0 1 8-12"/></svg>
-              </span>
-              <h3>Volleyball</h3>
-              <p>My favorite way to stay active and competitive.</p>
-            </div>
-            <div class="interest reveal">
-              <span class="interest-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13" r=".8" fill="currentColor"/></svg>
-              </span>
-              <h3>Video Games</h3>
-              <p>A longtime hobby for unwinding and connecting with friends.</p>
-            </div>
-            <div class="interest reveal">
-              <span class="interest-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
-              </span>
-              <h3>Anime &amp; Manga</h3>
-              <p>Always working through a backlog of series.</p>
-            </div>
-            <div class="interest reveal">
-              <span class="interest-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-              </span>
-              <h3>Travel</h3>
-              <p>Exploring new places whenever I get the chance.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section class="section contact" id="contact">
-        <div class="container contact-inner">
-          <p class="eyebrow">06 · Contact</p>
-          <h2>Let's work together.</h2>
-          <p class="lede">
-            I'm open to internships and new-grad roles in data science, statistics, and ML engineering. The best way
-            to reach me is by email or LinkedIn.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:dlaubrey.1@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-              dlaubrey.1@gmail.com
-            </a>
-            <a class="btn" href="https://www.linkedin.com/in/dlaubrey" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://github.com/DylanAubrey05" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="wrap foot-inner mono">
         <span>© <span id="year">2026</span> Dylan Aubrey</span>
+        <span>Set in Archivo, Newsreader &amp; IBM Plex Mono</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
+
+    <!-- INTEREST PANELS -->
 
     <script src="assets/js/main.js" defer></script>
   </body>
