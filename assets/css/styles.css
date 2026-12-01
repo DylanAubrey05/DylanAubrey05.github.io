@@ -1386,25 +1386,40 @@ button {
 /* Gallery */
 
 .gallery {
-  columns: 2;
-  column-gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  grid-auto-flow: row dense;
 }
 
 .shot {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  margin: 0 0 12px;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
   cursor: zoom-in;
-  break-inside: avoid;
   text-align: left;
 }
 
 .shot img {
   width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   transition: opacity 0.2s ease;
+}
+
+.shot.tall {
+  grid-row: span 2;
+}
+
+.shot.tall img {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  height: 100%;
 }
 
 .shot:hover img {
@@ -1419,7 +1434,16 @@ button {
 
 @media (max-width: 520px) {
   .gallery {
-    columns: 1;
+    grid-template-columns: 1fr;
+  }
+
+  .shot.tall {
+    grid-row: auto;
+  }
+
+  .shot.tall img {
+    aspect-ratio: 2 / 3;
+    flex: none;
   }
 
   .panel-scroll {
@@ -1944,5 +1968,37 @@ tr.best td:first-child {
 
   .int-card:hover .int-top {
     color: var(--paper);
+  }
+}
+
+/* ---------- Athletics highlights ---------- */
+
+.stat-band.highlights {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-band.highlights > div {
+  border-top: 0;
+}
+
+.stat-band.highlights > div:nth-child(3) {
+  border-left: 1px solid var(--hair);
+}
+
+.stat-band .big small {
+  font-size: 0.5em;
+  margin-left: 2px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 560px) {
+  .stat-band.highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-band.highlights > div + div,
+  .stat-band.highlights > div:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--hair);
   }
 }
