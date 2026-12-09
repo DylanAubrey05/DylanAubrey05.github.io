@@ -80,7 +80,6 @@
   // ---------- Live AR(2) signal (coefficients from the PM2.5 model) ----------
   var trace = $("#signal-trace");
   var head = $("#signal-head");
-  var readout = $("#signal-readout");
   if (trace) {
     var MU = 4.3026, PHI1 = 0.5681, PHI2 = -0.1699, SIGMA = 0.62;
     var N = 140;
@@ -112,7 +111,6 @@
       trace.setAttribute("points", pts.join(" "));
       var last = series[series.length - 1];
       if (head) head.style.top = ((60 - Math.max(-2.8, Math.min(2.8, last)) * 18) / 120 * 100) + "%";
-      if (readout) readout.textContent = "log PM2.5 ≈ " + (MU + last).toFixed(2);
     };
     draw();
 
