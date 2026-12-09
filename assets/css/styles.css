@@ -587,12 +587,6 @@ button {
   gap: 40px;
 }
 
-.about-lead {
-  font-size: 1.35rem;
-  line-height: 1.38;
-  letter-spacing: -0.01em;
-}
-
 .sheet {
   border: 1px solid var(--rule);
   background: var(--card);
